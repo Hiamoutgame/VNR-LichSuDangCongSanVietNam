@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VNR202 — Cương lĩnh chính trị đầu tiên của Đảng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* ================= Tokens (theo cấu hình mln131-civic-editorial) ================= */
+:root{
+  --burgundy:#8C1D25; --deep:#580F17; --ivory:#F6F2E9; --ink:#24221F;
+  --gold:#B49A6C; --stone:#DAD3C7; --muted:#6d655b;
+  --line:color-mix(in srgb,var(--ink) 22%,var(--ivory));
+  --serif:"Noto Serif","Times New Roman",Cambria,serif;
+  --sans:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;
+  --safe:96px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);overflow:hidden;font-family:var(--sans);color:var(--ink)}
+button{font-family:inherit}
+
+/* ================= Sân khấu ================= */
+.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{width:1920px;height:1080px;position:relative;flex:none;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--ivory);color:var(--ink);text-align:left;overflow:hidden;display:none;padding:170px var(--safe) 120px}
+.slide.active{display:block}
+.slide.active.anim{animation:enter .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.notes{display:none}
+
+/* Header chạy trang */
+.runhead{position:absolute;top:52px;left:var(--safe);right:var(--safe);display:flex;align-items:center;gap:22px;
+  font:700 18px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.runhead .rule{width:56px;height:1px;background:currentColor;opacity:.45}
+.runhead .sec{color:var(--burgundy)}
+.runhead .no{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.7}
+.srcline{position:absolute;left:var(--safe);bottom:46px;font-size:19px;color:var(--muted);max-width:1200px}
+.srcline a{color:var(--burgundy)}
+
+/* Typo */
+.eyebrow{font:700 22px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--burgundy);margin-bottom:20px}
+h1,h2{font-family:var(--serif);font-weight:700;color:var(--burgundy);letter-spacing:-.01em}
+h2{font-size:72px;line-height:1.12;margin-bottom:44px;max-width:1500px}
+p,li{font-size:32px;line-height:1.5}
+.lead{font-size:36px;line-height:1.5;color:#3b342d}
+b,strong{color:var(--deep);font-weight:700}
+.list{list-style:none}
+.list li{position:relative;padding-left:40px;margin-bottom:22px}
+.list li::before{content:"";position:absolute;left:4px;top:.66em;width:14px;height:2px;background:var(--burgundy)}
+.quote{font:500 italic 44px/1.42 var(--serif);color:var(--ink);border-left:4px solid var(--burgundy);padding:6px 0 6px 40px}
+.cite{font-size:21px;color:var(--muted);margin-top:18px;padding-left:44px}
+.rule-top{border-top:1px solid var(--line);padding-top:26px}
+.cols{display:grid;gap:56px}
+.col h3{font:700 34px/1.25 var(--serif);color:var(--burgundy);margin-bottom:14px}
+.col p,.col li{font-size:27px}
+.kicker-num{font:700 22px var(--sans);letter-spacing:.14em;color:var(--gold);margin-bottom:10px;display:block}
+figure{margin:0}
+figure .ph{overflow:hidden;background:var(--stone)}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+figcaption{font-size:19px;line-height:1.4;color:var(--muted);margin-top:12px}
+figcaption a{color:inherit}
+
+/* ===== Bìa ===== */
+.cover{background:var(--deep);padding:0;color:var(--ivory)}
+.cover .photo{position:absolute;top:0;right:0;bottom:0;width:58%}
+.cover .photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:grayscale(1) contrast(1.05)}
+.cover .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 0%,rgba(88,15,23,.85) 22%,rgba(88,15,23,.15) 60%,rgba(88,15,23,0) 100%)}
+.cover .runhead{color:var(--ivory)} .cover .runhead .sec{color:var(--gold)}
+.cover .body{position:absolute;left:var(--safe);top:300px;width:1080px;border-left:3px solid var(--gold);padding-left:44px}
+.cover .eyebrow{color:var(--gold)}
+.cover h1{color:var(--ivory);font-size:84px;line-height:1.12;margin-bottom:34px}
+.cover .sub{font-size:30px;line-height:1.5;color:#ead9c6;max-width:920px}
+.cover .meta{margin-top:46px;font:600 24px var(--sans);color:var(--ivory);letter-spacing:.02em}
+.cover .credit{position:absolute;right:var(--safe);bottom:110px;font-size:18px;color:#e9d9c9;text-align:right;max-width:700px;z-index:2}
+
+/* ===== Divider ===== */
+.divider{background:var(--burgundy);color:var(--ivory)}
+.divider .runhead{color:var(--ivory)} .divider .runhead .sec{color:var(--gold)}
+.divider .big{position:absolute;left:var(--safe);top:250px;font:700 300px/1 var(--serif);color:var(--gold);opacity:.95}
+.divider{padding-top:590px}
+.divider h2{color:var(--ivory);font-size:88px;margin:0 0 26px;max-width:1700px}
+.divider p{max-width:1400px;color:#f0dfcf;font-size:34px}
+.divider .srcline{color:#e2c7b5}
+
+/* ===== Timeline ===== */
+.tl{display:grid;grid-template-columns:repeat(6,1fr);gap:28px;margin-top:20px}
+.tl .it{border-top:2px solid var(--burgundy);padding-top:22px;position:relative}
+.tl .it::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;background:var(--burgundy);border-radius:50%}
+.tl .it.key{border-top-color:var(--gold)} .tl .it.key::before{background:var(--gold);width:18px;height:18px;top:-10px}
+.tl .d{font:700 38px/1.1 var(--serif);color:var(--burgundy);margin-bottom:14px}
+.tl .it.key .d{color:var(--deep)}
+.tl p{font-size:24px;line-height:1.42}
+
+/* ===== Lưới 6 nội dung ===== */
+.six{display:grid;grid-template-columns:repeat(3,1fr);column-gap:64px;row-gap:56px}
+.six .c{border-top:1px solid var(--line);padding-top:24px}
+.six .n{font:700 64px/1 var(--serif);color:var(--gold);margin-bottom:12px}
+.six h3{font:700 36px var(--serif);color:var(--burgundy);margin-bottom:10px}
+.six p{font-size:27px;line-height:1.45}
+
+/* ===== Nguồn ===== */
+.refs{counter-reset:r;list-style:none;columns:2;column-gap:72px}
+.refs li{counter-increment:r;font-size:23px;line-height:1.45;margin-bottom:18px;padding-left:46px;position:relative;break-inside:avoid}
+.refs li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;font:700 22px var(--serif);color:var(--burgundy)}
+.refs a{color:var(--burgundy)}
+
+/* ================= Điều khiển (giống thanh dock của trang tham khảo) ================= */
+.dock{position:fixed;right:22px;bottom:20px;display:flex;align-items:center;background:rgba(36,34,31,.88);
+  backdrop-filter:blur(6px);border:1px solid rgba(246,242,233,.14);border-radius:4px;z-index:50;transition:opacity .3s}
+.dock button{background:none;border:0;color:var(--ivory);height:46px;min-width:46px;padding:0 13px;cursor:pointer;
+  font:600 15px var(--sans);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dock button:hover{background:rgba(246,242,233,.12)}
+.dock button.on{color:var(--gold)}
+.dock button.play{background:var(--burgundy)} .dock button.play:hover{background:#a52631}
+.dock .sep{width:1px;height:26px;background:rgba(246,242,233,.22)}
+.dock svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.count{color:var(--ivory);font:700 16px var(--sans);padding:0 14px;font-variant-numeric:tabular-nums}
+.progress{position:fixed;left:0;bottom:0;height:4px;background:var(--gold);z-index:49;transition:width .3s}
+body.presenting .dock{opacity:0;pointer-events:none}
+body.presenting.mouse .dock{opacity:1;pointer-events:auto}
+body.presenting{cursor:none} body.presenting.mouse{cursor:default}
+
+/* Ghi chú */
+.notes-panel{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);width:min(980px,92vw);max-height:34vh;overflow:auto;
+  background:var(--ivory);color:var(--ink);border-top:4px solid var(--burgundy);border-radius:3px;padding:22px 28px;
+  font-size:18px;line-height:1.6;z-index:60;box-shadow:0 18px 50px rgba(0,0,0,.45);display:none}
+.notes-panel.on{display:block}
+.notes-panel h4{font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:8px}
+
+/* Tổng quan */
+.overview{position:fixed;inset:0;background:rgba(20,18,16,.96);z-index:70;overflow:auto;padding:48px;display:none}
+.overview.on{display:block}
+.overview h4{color:var(--ivory);font:700 15px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-bottom:24px}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.ov-item{cursor:pointer;color:#cfc4b4;font-size:14px}
+.ov-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;outline:2px solid transparent;outline-offset:3px;background:var(--ivory)}
+.ov-item.cur .ov-thumb,.ov-item:hover .ov-thumb{outline-color:var(--gold)}
+.ov-thumb .stage{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.ov-thumb .slide{display:block}
+.ov-item span{display:block;margin-top:8px}
+
+/* Chế độ người nói */
+body.presenter{background:#171513;overflow:hidden}
+body.presenter .viewport,body.presenter .dock,body.presenter .progress{display:none}
+.pv{display:none}
+body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6fr 1fr;grid-template-rows:auto 1fr auto;gap:20px;padding:24px;color:var(--ivory)}
+.pv .box{position:relative;background:#000;overflow:hidden}
+.pv .lab{font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.pv .cur{grid-row:1 / 3;display:flex;flex-direction:column}
+.pv .cur .box{flex:1}
+.pv .side{display:flex;flex-direction:column;gap:18px;min-height:0;grid-row:1 / 3}
+.pv .nxt .box{aspect-ratio:16/9}
+.pv .box .stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.pv .box .slide{display:block}
+.pv .pnotes{flex:1;overflow:auto;background:#24211e;padding:18px 22px;font-size:20px;line-height:1.6;min-height:0}
+.pv .bar{grid-column:1 / 3;display:flex;align-items:center;gap:14px}
+.pv .bar button{background:#2c2825;color:var(--ivory);border:1px solid #4a433c;padding:10px 18px;font:600 16px var(--sans);cursor:pointer;border-radius:3px}
+.pv .bar button:hover{border-color:var(--gold)}
+.pv .timer{font:700 30px var(--sans);font-variant-numeric:tabular-nums;margin-left:auto}
+.pv .pcount{font:700 20px var(--sans);color:#cfc4b4}
+
+/* In / PDF: mỗi slide một trang */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{background:#fff;overflow:visible;height:auto}
+  .dock,.progress,.notes-panel,.overview,.pv{display:none!important}
+  .viewport{position:static;display:block}
+  .stage{transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;display:block!important;width:1920px;height:1080px;page-break-after:always;break-after:page;animation:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="viewport" id="viewport">
+<div class="stage" id="stage">
+
+<!-- 01 · BÌA -->
+<section class="slide cover" data-slug="bia" data-sec="Nhóm 1">
+  <div class="photo"><img src="assets/nguyen-ai-quoc-marseille-1921.jpg" alt="Nguyễn Ái Quốc tại Đại hội Đảng Cộng sản Pháp, Marseille, 1921"></div>
+  <div class="body">
+    <div class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam</div>
+    <h1>Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam</h1>
+    <p class="sub">Những nội dung cơ bản và vì sao Cương lĩnh là một bước ngoặt quan trọng trong lịch sử Đảng và cách mạng Việt Nam</p>
+    <div class="meta">Slot 4 · Bài thuyết trình Nhóm 1</div>
+  </div>
+  <div class="credit">Nguyễn Ái Quốc tại Đại hội Đảng Cộng sản Pháp, Marseille, 12-1921 · Ảnh: Agence Meurisse, Thư viện Quốc gia Pháp (Gallica)</div>
+  <aside class="notes">Chào thầy cô và các bạn. Nhóm 1 trình bày câu hỏi Slot 4: Cương lĩnh chính trị đầu tiên của Đảng có những nội dung gì và vì sao là bước ngoặt. Tài liệu bám sát: Giáo trình Lịch sử Đảng Cộng sản Việt Nam, NXB Chính trị quốc gia Sự thật, 2021.</aside>
+</section>
+
+<!-- 02 · CÂU HỎI -->
+<section class="slide" data-slug="cau-hoi" data-sec="Vấn đề thảo luận">
+  <div class="eyebrow">Câu hỏi Slot 4</div>
+  <div class="quote" style="font-size:50px;max-width:1600px">Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam có những nội dung gì? Tại sao nó lại được xem là một bước ngoặt quan trọng trong lịch sử của Đảng và cách mạng Việt Nam?</div>
+  <div class="cols rule-top" style="grid-template-columns:repeat(3,1fr);margin-top:90px">
+    <div class="col"><span class="kicker-num">01</span><h3>Bối cảnh ra đời</h3><p>Sự chuẩn bị của Nguyễn Ái Quốc, ba tổ chức cộng sản và Hội nghị thành lập Đảng.</p></div>
+    <div class="col"><span class="kicker-num">02</span><h3>Nội dung cơ bản</h3><p>Phương hướng, nhiệm vụ, lực lượng, phương pháp, lãnh đạo và đoàn kết quốc tế.</p></div>
+    <div class="col"><span class="kicker-num">03</span><h3>Ý nghĩa bước ngoặt</h3><p>Vì sao Cương lĩnh đưa cách mạng Việt Nam sang một trang sử mới.</p></div>
+  </div>
+  <div class="srcline">Giáo trình Lịch sử Đảng Cộng sản Việt Nam, NXB Chính trị quốc gia Sự thật, 2021, tr. 52–71</div>
+  <aside class="notes">Nêu câu hỏi và lộ trình 3 phần. Nhóm có 20 phút; thời gian còn lại dành cho hỏi đáp, nhận xét và giảng bài.</aside>
+</section>
+
+<!-- 03 · PHẦN 1 -->
+<section class="slide divider" data-slug="phan-1" data-sec="Phần 1">
+  <div class="big">01</div>
+  <h2>Bối cảnh ra đời</h2>
+  <p>Từ sự chuẩn bị của Nguyễn Ái Quốc đến yêu cầu thống nhất các tổ chức cộng sản thành một chính đảng duy nhất.</p>
+  <div class="srcline">Giáo trình (2021), tr. 52–64</div>
+  <aside class="notes">Chuyển sang phần 1: Cương lĩnh không ra đời ngẫu nhiên mà là kết quả của cả một quá trình chuẩn bị.</aside>
+</section>
+
+<!-- 04 · CHUẨN BỊ -->
+<section class="slide" data-slug="chuan-bi" data-sec="Bối cảnh ra đời">
+  <div style="display:grid;grid-template-columns:1fr 680px;gap:80px">
+    <div>
+      <div class="eyebrow">Sự chuẩn bị của Nguyễn Ái Quốc</div>
+      <h2 style="font-size:64px">Chuẩn bị về tư tưởng, chính trị và tổ chức</h2>
+      <ul class="list">
+        <li><b>Tư tưởng:</b> sáng lập báo <i>Le Paria</i>, viết cho <i>Nhân đạo</i>, <i>Đời sống công nhân</i>…; truyền bá chủ nghĩa Mác - Lênin về Việt Nam.</li>
+        <li><b>Chính trị:</b> cách mạng giải phóng dân tộc là một bộ phận của cách mạng vô sản thế giới; “công nông là gốc cách mệnh”.</li>
+        <li><b>Tổ chức:</b> lập Hội Việt Nam Cách mạng Thanh niên (6-1925), báo <i>Thanh niên</i>; các bài giảng in thành <i>Đường cách mệnh</i>.</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="ph" style="height:500px"><img src="assets/nguyen-ai-quoc-tours-1920.jpg" alt="Nguyễn Ái Quốc tại Đại hội Tours, 12-1920" style="object-position:55% 30%"></div>
+      <figcaption>Nguyễn Ái Quốc tại Đại hội Đảng Xã hội Pháp ở Tours, 12-1920 · Ảnh tư liệu TTXVN (qua hochiminh.vn, Wikimedia Commons)</figcaption>
+      <p style="font:500 italic 27px/1.45 var(--serif);margin-top:30px;border-left:3px solid var(--burgundy);padding-left:22px">“Đảng muốn vững thì phải có chủ nghĩa làm cốt…”<br><span style="font:400 19px var(--sans);color:var(--muted)">Đường cách mệnh (1927) — HCM Toàn tập, t.2, tr. 289</span></p>
+    </figure>
+  </div>
+  <div class="srcline">Giáo trình (2021), tr. 52–57</div>
+  <aside class="notes">Ba mặt chuẩn bị. Tư tưởng: truyền bá chủ nghĩa Mác - Lênin. Chính trị: những luận điểm về cách mạng giải phóng dân tộc, công nông là gốc. Tổ chức: Hội Việt Nam Cách mạng Thanh niên, nòng cốt là Cộng sản đoàn, mở trên 10 lớp huấn luyện ở Quảng Châu (1925 - 4/1927).</aside>
+</section>
+
+<!-- 05 · BA TỔ CHỨC -->
+<section class="slide" data-slug="ba-to-chuc" data-sec="Bối cảnh ra đời">
+  <div class="eyebrow">Các tổ chức cộng sản ra đời</div>
+  <h2>Từ ba tổ chức cộng sản đến một Đảng thống nhất</h2>
+  <div class="tl" style="margin-top:70px">
+    <div class="it"><div class="d">6-1925</div><p>Hội Việt Nam Cách mạng Thanh niên thành lập tại Quảng Châu.</p></div>
+    <div class="it"><div class="d">3-1929</div><p>Chi bộ cộng sản đầu tiên ở Việt Nam, số nhà 5D phố Hàm Long, Hà Nội.</p></div>
+    <div class="it"><div class="d">17-6-1929</div><p><b>Đông Dương Cộng sản Đảng</b> thành lập tại số nhà 312 phố Khâm Thiên, Hà Nội.</p></div>
+    <div class="it"><div class="d">11-1929</div><p><b>An Nam Cộng sản Đảng</b> thành lập tại Khánh Hội, Sài Gòn.</p></div>
+    <div class="it"><div class="d">9 → 12-1929</div><p><b>Đông Dương Cộng sản Liên đoàn</b> ra đời từ Tân Việt Cách mạng Đảng.</p></div>
+    <div class="it key"><div class="d">6-1 → 7-2-1930</div><p><b>Hội nghị thành lập Đảng</b> tại Cửu Long (Hồng Kông).</p></div>
+  </div>
+  <p class="lead rule-top" style="margin-top:80px">Ba tổ chức đều ủng hộ Quốc tế Cộng sản nhưng <b>phân tán về lực lượng, thiếu thống nhất về tổ chức</b> → cần một chính đảng duy nhất đủ sức lãnh đạo.</p>
+  <div class="srcline">Giáo trình (2021), tr. 55–61</div>
+  <aside class="notes">Năm 1929, Hội Việt Nam Cách mạng Thanh niên không còn đủ sức lãnh đạo. Ba tổ chức cộng sản ra đời trong nửa cuối năm 1929, thể hiện bước phát triển về chất, nhưng phân tán. Đó là lý do phải hợp nhất.</aside>
+</section>
+
+<!-- 06 · HỘI NGHỊ -->
+<section class="slide" data-slug="hoi-nghi" data-sec="Bối cảnh ra đời">
+  <div style="display:grid;grid-template-columns:1fr 640px;gap:80px">
+    <div>
+      <div class="eyebrow">Hội nghị thành lập Đảng</div>
+      <h2 style="font-size:64px">Hội nghị hợp nhất tại Cửu Long, Hồng Kông</h2>
+      <ul class="list">
+        <li><b>Chủ trì:</b> Nguyễn Ái Quốc, phái viên của Quốc tế Cộng sản.</li>
+        <li><b>Đại biểu:</b> Trịnh Đình Cửu, Nguyễn Đức Cảnh (Đông Dương CSĐ); Châu Văn Liêm, Nguyễn Thiệu (An Nam CSĐ).</li>
+        <li><b>Thời gian:</b> 6-1 → 7-2-1930. Đại hội III (9-1960) lấy <b>ngày 3-2</b> hằng năm làm ngày kỷ niệm thành lập Đảng.</li>
+        <li>Thông qua <i>Chánh cương vắn tắt, Sách lược vắn tắt, Chương trình tóm tắt, Điều lệ vắn tắt</i>.</li>
+        <li>24-2-1930: Đông Dương Cộng sản Liên đoàn gia nhập → hoàn tất thống nhất.</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="ph" style="height:470px"><img src="assets/kowloon-1930s.jpg" alt="Khu Cửu Long (Kowloon), Hồng Kông, thập niên 1930"></div>
+      <figcaption>Khu Cửu Long (Kowloon), Hồng Kông, thập niên 1930 — ảnh minh họa bối cảnh nơi diễn ra Hội nghị · Wikimedia Commons, phạm vi công cộng</figcaption>
+    </figure>
+  </div>
+  <div class="srcline">Giáo trình (2021), tr. 61–64</div>
+  <aside class="notes">Lưu ý ngày: Hội nghị họp từ 6/1 đến 7/2/1930; ngày 3/2 là ngày kỷ niệm do Đại hội III (9/1960) quyết nghị (chú thích tr. 61). Năm điểm lớn Nguyễn Ái Quốc nêu: bỏ thành kiến cũ, định tên Đảng, thảo Chính cương và Điều lệ, định kế hoạch thống nhất, cử Ban Trung ương lâm thời. Hội nghị có giá trị như một Đại hội Đảng.</aside>
+</section>
+
+<!-- 07 · PHẦN 2 -->
+<section class="slide divider" data-slug="phan-2" data-sec="Phần 2">
+  <div class="big">02</div>
+  <h2>Nội dung cơ bản của Cương lĩnh</h2>
+  <p>Cương lĩnh chính trị đầu tiên gồm hai văn kiện: <i>Chánh cương vắn tắt</i> và <i>Sách lược vắn tắt</i> của Đảng, do Nguyễn Ái Quốc soạn thảo.</p>
+  <div class="srcline">Giáo trình (2021), tr. 64–68</div>
+  <aside class="notes">Chuyển sang phần trọng tâm: nội dung của Cương lĩnh.</aside>
+</section>
+
+<!-- 08 · VĂN KIỆN -->
+<section class="slide" data-slug="van-kien" data-sec="Nội dung Cương lĩnh">
+  <div style="display:grid;grid-template-columns:900px 1fr;gap:80px;align-items:start">
+    <figure>
+      <div style="background:#fff;padding:26px;border:1px solid var(--line)"><img src="assets/giao-trinh-2021-tr64.jpg" alt="Trích Giáo trình Lịch sử Đảng Cộng sản Việt Nam 2021, trang 64" style="height:auto"></div>
+      <figcaption>Trích nguyên văn Giáo trình Lịch sử Đảng Cộng sản Việt Nam, NXB Chính trị quốc gia Sự thật, 2021, tr. 64</figcaption>
+    </figure>
+    <div>
+      <div class="eyebrow">Theo giáo trình</div>
+      <h2 style="font-size:60px">Văn kiện nào là Cương lĩnh chính trị đầu tiên?</h2>
+      <ul class="list">
+        <li><b>Chánh cương vắn tắt</b> của Đảng</li>
+        <li><b>Sách lược vắn tắt</b> của Đảng</li>
+      </ul>
+      <p class="lead rule-top" style="margin-top:30px">Phản ánh <b>đường hướng phát triển</b> và những <b>vấn đề cơ bản về chiến lược, sách lược</b> của cách mạng Việt Nam.</p>
+    </div>
+  </div>
+  <div class="srcline">Giáo trình (2021), tr. 64</div>
+  <aside class="notes">Hội nghị thông qua bốn văn kiện, nhưng chỉ hai văn kiện Chánh cương vắn tắt và Sách lược vắn tắt được xác định là Cương lĩnh chính trị đầu tiên.</aside>
+</section>
+
+<!-- 09 · TỔNG QUAN -->
+<section class="slide" data-slug="tong-quan" data-sec="Nội dung Cương lĩnh">
+  <div class="eyebrow">Tổng quan</div>
+  <h2>Sáu nội dung cơ bản</h2>
+  <div class="six">
+    <div class="c"><div class="n">01</div><h3>Phương hướng chiến lược</h3><p>Tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản.</p></div>
+    <div class="c"><div class="n">02</div><h3>Nhiệm vụ</h3><p>Đánh đổ đế quốc Pháp và phong kiến; độc lập dân tộc đặt ở vị trí hàng đầu.</p></div>
+    <div class="c"><div class="n">03</div><h3>Lực lượng</h3><p>Công nhân, nông dân là lực lượng cơ bản; đoàn kết mọi giai cấp, lực lượng yêu nước.</p></div>
+    <div class="c"><div class="n">04</div><h3>Phương pháp</h3><p>Bạo lực cách mạng của quần chúng, không thỏa hiệp.</p></div>
+    <div class="c"><div class="n">05</div><h3>Đoàn kết quốc tế</h3><p>Cách mạng Việt Nam là một bộ phận của cách mạng vô sản thế giới.</p></div>
+    <div class="c"><div class="n">06</div><h3>Vai trò lãnh đạo</h3><p>Đảng là đội tiên phong của giai cấp vô sản.</p></div>
+  </div>
+  <div class="srcline">Giáo trình (2021), tr. 64–67</div>
+  <aside class="notes">Giới thiệu nhanh 6 nội dung theo đúng thứ tự giáo trình trình bày, sau đó đi vào từng nội dung.</aside>
+</section>
+
+<!-- 10 · PHƯƠNG HƯỚNG -->
+<section class="slide" data-slug="phuong-huong" data-sec="Nội dung 01">
+  <div class="eyebrow">Phương hướng chiến lược</div>
+  <h2>Mục tiêu chiến lược của cách mạng Việt Nam</h2>
+  <div class="quote">“Chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản”.</div>
+  <div class="cite">Văn kiện Đảng toàn tập, t.2, tr. 2 — dẫn theo Giáo trình (2021), tr. 64</div>
+  <div class="cols rule-top" style="grid-template-columns:1fr 1fr;margin-top:70px">
+    <div class="col"><h3>Xuất phát điểm</h3><p>Xã hội Việt Nam là xã hội <b>thuộc địa nửa phong kiến</b>; mâu thuẫn giữa dân tộc Việt Nam (trong đó có công nhân, nông dân) với đế quốc ngày càng gay gắt.</p></div>
+    <div class="col"><h3>Ý nghĩa</h3><p>Làm rõ nội dung của cách mạng thuộc địa nằm trong <b>phạm trù của cách mạng vô sản</b>.</p></div>
+  </div>
+  <div class="srcline">Giáo trình (2021), tr. 64–65</div>
+  <aside class="notes">Nhấn mạnh: từ phân tích mâu thuẫn xã hội thuộc địa nửa phong kiến mà xác định đường lối chiến lược. Cách mạng thuộc địa nằm trong phạm trù cách mạng vô sản.</aside>
+</section>
+
+<!-- 11 · NHIỆM VỤ -->
+<section class="slide" data-slug="nhiem-vu" data-sec="Nội dung 02">
+  <div class="eyebrow">Nhiệm vụ</div>
+  <h2>Nhiệm vụ chủ yếu trước mắt</h2>
+  <div class="quote" style="font-size:38px">“Đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến, làm cho nước Nam được hoàn toàn độc lập”.</div>
+  <div class="cols rule-top" style="grid-template-columns:repeat(3,1fr);margin-top:56px">
+    <div class="col"><span class="kicker-num">Chính trị</span><h3>Độc lập đặt lên hàng đầu</h3><p>Chống đế quốc và chống phong kiến là nhiệm vụ cơ bản để giành độc lập cho dân tộc và ruộng đất cho dân cày; trong đó <b>chống đế quốc, giành độc lập</b> được đặt ở vị trí hàng đầu.</p></div>
+    <div class="col"><span class="kicker-num">Xã hội</span><h3>Quyền của dân chúng</h3><ul class="list"><li>Dân chúng được tự do tổ chức</li><li>Nam nữ bình quyền</li><li>Phổ thông giáo dục theo công nông hóa</li></ul></div>
+    <div class="col"><span class="kicker-num">Kinh tế</span><h3>Ruộng đất cho dân cày</h3><ul class="list"><li>Thủ tiêu quốc trái; thâu sản nghiệp lớn của tư bản Pháp giao Chính phủ công nông binh quản lý</li><li>Thâu ruộng đất của đế quốc chia cho dân cày nghèo; bỏ sưu thuế; ngày làm 8 giờ</li></ul></div>
+  </div>
+  <div class="srcline">Giáo trình (2021), tr. 65–66 · Văn kiện Đảng toàn tập, t.2, tr. 2</div>
+  <aside class="notes">Những nhiệm vụ về xã hội và kinh tế vừa phản ánh đúng tình hình, vừa thể hiện tính cách mạng, toàn diện, triệt để: giải phóng dân tộc, giải phóng giai cấp, giải phóng xã hội, đặc biệt cho công nhân và nông dân.</aside>
+</section>
+
+<!-- 12 · LỰC LƯỢNG -->
+<section class="slide" data-slug="luc-luong" data-sec="Nội dung 03">
+  <div class="eyebrow">Lực lượng cách mạng</div>
+  <h2>Đoàn kết công nông, tập hợp mọi lực lượng yêu nước</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div class="col rule-top" style="border-top:4px solid var(--burgundy)"><span class="kicker-num">Lực lượng cơ bản</span><h3>Công nhân và nông dân</h3><p>Giai cấp công nhân lãnh đạo. Đảng “phải thu phục cho được đại bộ phận giai cấp mình”, “đại bộ phận dân cày”.</p></div>
+    <div class="col rule-top" style="border-top:4px solid var(--gold)"><span class="kicker-num">Liên lạc, lôi kéo</span><h3>Tiểu tư sản, trí thức, trung nông</h3><p>“Hết sức liên lạc với tiểu tư sản, trí thức, trung nông… để kéo họ đi vào phe vô sản giai cấp”.</p></div>
+    <div class="col rule-top" style="border-top:4px solid var(--stone)"><span class="kicker-num">Lợi dụng, trung lập</span><h3>Phú nông, trung, tiểu địa chủ, tư bản An Nam</h3><p>Nếu “chưa rõ mặt phản cách mạng thì phải lợi dụng, ít lâu mới làm cho họ đứng trung lập”.</p></div>
+  </div>
+  <p class="lead rule-top" style="margin-top:64px">→ Cơ sở của tư tưởng chiến lược <b>đại đoàn kết toàn dân tộc</b>, trên cơ sở đánh giá đúng thái độ các giai cấp trong xã hội Việt Nam.</p>
+  <div class="srcline">Giáo trình (2021), tr. 66 · Văn kiện Đảng toàn tập, t.2, tr. 4</div>
+  <aside class="notes">Ba nhóm lực lượng theo mức độ: cơ bản, lôi kéo, trung lập. Đây là cơ sở của tư tưởng đại đoàn kết toàn dân tộc.</aside>
+</section>
+
+<!-- 13 · PHƯƠNG PHÁP · QUỐC TẾ · LÃNH ĐẠO -->
+<section class="slide" data-slug="phuong-phap" data-sec="Nội dung 04 · 05 · 06">
+  <div class="eyebrow">Phương pháp · Quốc tế · Lãnh đạo</div>
+  <h2>Con đường, đồng minh và người lãnh đạo</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div class="col rule-top"><span class="kicker-num">04 · Phương pháp</span><h3>Bạo lực cách mạng</h3><p>Bằng con đường bạo lực cách mạng của quần chúng; “không khi nào nhượng một chút lợi ích gì của công nông mà đi vào đường thỏa hiệp”. Bộ phận đã ra mặt phản cách mạng (Đảng Lập hiến…) thì phải đánh đổ.</p></div>
+    <div class="col rule-top"><span class="kicker-num">05 · Quốc tế</span><h3>Một bộ phận của cách mạng thế giới</h3><p>“Trong khi tuyên truyền cái khẩu hiệu nước An Nam độc lập, phải đồng thời tuyên truyền và thực hành liên lạc với bị áp bức dân tộc và vô sản giai cấp thế giới”.</p></div>
+    <div class="col rule-top"><span class="kicker-num">06 · Lãnh đạo</span><h3>Đảng — đội tiên phong</h3><p>“Đảng là đội tiên phong của vô sản giai cấp phải thu phục cho được đại bộ phận giai cấp mình, phải làm cho giai cấp mình lãnh đạo được dân chúng”.</p></div>
+  </div>
+  <div class="srcline">Giáo trình (2021), tr. 66–67 · Văn kiện Đảng toàn tập, t.2, tr. 4, 6 · HCM Toàn tập, t.3, tr. 3</div>
+  <aside class="notes">Phương pháp: bạo lực cách mạng, kiên quyết không thỏa hiệp nhưng có sách lược lôi kéo. Quốc tế: ngay từ khi thành lập, Đảng đã nêu cao chủ nghĩa quốc tế. Lãnh đạo: Đảng là đội tiên phong của giai cấp vô sản.</aside>
+</section>
+
+<!-- 14 · PHẦN 3 -->
+<section class="slide divider" data-slug="phan-3" data-sec="Phần 3">
+  <div class="big">03</div>
+  <h2>Vì sao là một bước ngoặt?</h2>
+  <p>Những văn kiện dù “vắn tắt” nhưng đã phản ánh những vấn đề cơ bản trước mắt và lâu dài, đưa cách mạng Việt Nam sang một trang sử mới.</p>
+  <div class="srcline">Giáo trình (2021), tr. 68–71</div>
+  <aside class="notes">Chuyển sang phần trả lời vế thứ hai của câu hỏi: tại sao là bước ngoặt.</aside>
+</section>
+
+<!-- 15 · BƯỚC NGOẶT -->
+<section class="slide" data-slug="buoc-ngoat" data-sec="Ý nghĩa bước ngoặt">
+  <div class="eyebrow">Ý nghĩa lịch sử</div>
+  <h2>Bốn lý do Cương lĩnh mang tính bước ngoặt</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;column-gap:80px;row-gap:44px">
+    <div class="col rule-top"><span class="kicker-num">01</span><h3>Chấm dứt khủng hoảng đường lối cứu nước</h3><p>Chấm dứt sự khủng hoảng, bế tắc về đường lối cứu nước; khẳng định con đường cách mạng vô sản — giải phóng dân tộc, giải phóng giai cấp, giải phóng con người.</p></div>
+    <div class="col rule-top"><span class="kicker-num">02</span><h3>Phản ánh đúng quy luật khách quan</h3><p>Lần đầu tiên cách mạng Việt Nam có một cương lĩnh phản ánh quy luật của xã hội Việt Nam, đáp ứng nhu cầu cơ bản và cấp bách, phù hợp xu thế thời đại.</p></div>
+    <div class="col rule-top"><span class="kicker-num">03</span><h3>Bản lĩnh độc lập, tự chủ, sáng tạo</h3><p>Kết quả của sự kết hợp chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước; vận dụng sáng tạo vào xã hội thuộc địa nửa phong kiến.</p></div>
+    <div class="col rule-top"><span class="kicker-num">04</span><h3>Gắn với cách mạng thế giới</h3><p>Cách mạng Việt Nam trở thành <b>bộ phận khăng khít của cách mạng vô sản thế giới</b>; Đảng là nhân tố hàng đầu đưa cách mạng đi từ thắng lợi này đến thắng lợi khác.</p></div>
+  </div>
+  <div class="srcline">Giáo trình (2021), tr. 67–71</div>
+  <aside class="notes">Bốn lý do, tóm từ mục 4 “Ý nghĩa lịch sử của việc thành lập Đảng” và đoạn đánh giá Cương lĩnh ở tr. 67–68.</aside>
+</section>
+
+<!-- 16 · HỒ CHÍ MINH -->
+<section class="slide" data-slug="danh-gia" data-sec="Ý nghĩa bước ngoặt">
+  <div class="eyebrow">Đánh giá của Chủ tịch Hồ Chí Minh</div>
+  <div class="quote" style="font-size:58px;line-height:1.38;max-width:1560px;margin-top:30px">“Việc thành lập Đảng là một bước ngoặt vô cùng quan trọng trong lịch sử cách mạng Việt Nam ta. Nó chứng tỏ rằng giai cấp vô sản ta đã trưởng thành và đủ sức lãnh đạo cách mạng”.</div>
+  <div class="cite">Hồ Chí Minh Toàn tập, t.12, tr. 406 — dẫn theo Giáo trình (2021), tr. 69</div>
+  <div class="rule-top" style="margin-top:80px;max-width:1560px">
+    <p class="lead">“Cần nhấn mạnh rằng đây là sự lựa chọn của chính lịch sử, sự lựa chọn đã dứt khoát từ năm 1930 với sự ra đời của Đảng ta”.</p>
+    <div class="cite" style="padding-left:0">Văn kiện Đảng toàn tập, t.51, tr. 13–14 — dẫn theo Giáo trình (2021), tr. 70</div>
+  </div>
+  <div class="srcline">Giáo trình (2021), tr. 69–70</div>
+  <aside class="notes">Dùng hai trích dẫn để chốt ý bước ngoặt: con đường cách mạng vô sản là sự lựa chọn dứt khoát từ năm 1930.</aside>
+</section>
+
+<!-- 17 · KẾT LUẬN -->
+<section class="slide" data-slug="ket-luan" data-sec="Kết luận">
+  <div class="eyebrow">Kết luận</div>
+  <h2>Tóm lại</h2>
+  <ul class="list" style="max-width:1600px">
+    <li>Cương lĩnh chính trị đầu tiên gồm <b>Chánh cương vắn tắt</b> và <b>Sách lược vắn tắt</b>, do Nguyễn Ái Quốc soạn thảo, thông qua tại Hội nghị thành lập Đảng đầu năm 1930.</li>
+    <li>Xác định đúng <b>phương hướng chiến lược, nhiệm vụ, lực lượng, phương pháp, quan hệ quốc tế</b> và <b>vai trò lãnh đạo của Đảng</b>.</li>
+    <li>Là <b>bước ngoặt</b>: chấm dứt khủng hoảng đường lối cứu nước, khẳng định con đường cách mạng vô sản, đưa cách mạng Việt Nam sang trang sử mới.</li>
+  </ul>
+  <div class="quote" style="margin-top:56px;font-size:40px">Đảng Cộng sản Việt Nam ra đời là bước ngoặt vĩ đại trong lịch sử phát triển của dân tộc Việt Nam.</div>
+  <div class="srcline">Giáo trình (2021), tr. 70</div>
+  <aside class="notes">Tóm tắt 3 ý chính rồi mời hỏi đáp.</aside>
+</section>
+
+<!-- 18 · HỎI ĐÁP -->
+<section class="slide divider" data-slug="hoi-dap" data-sec="Hỏi đáp">
+  <div class="big" style="font-size:190px;top:300px">Hỏi &amp; Đáp</div>
+  <h2>Cảm ơn thầy cô và các bạn đã lắng nghe</h2>
+  <p>Mời thầy cô và các bạn đặt câu hỏi, nhận xét và góp ý.</p>
+  <div class="srcline">Slot 4 · Nhóm 1</div>
+  <aside class="notes">Thời gian còn lại: hỏi đáp, nhận xét và giảng bài.</aside>
+</section>
+
+<!-- 19 · NGUỒN -->
+<section class="slide" data-slug="nguon" data-sec="Tài liệu tham khảo">
+  <div class="eyebrow">Tài liệu tham khảo</div>
+  <h2>Nguồn tài liệu và hình ảnh</h2>
+  <ol class="refs">
+    <li>Bộ Giáo dục và Đào tạo, <i>Giáo trình Lịch sử Đảng Cộng sản Việt Nam</i> (Dành cho bậc đại học hệ không chuyên lý luận chính trị), NXB Chính trị quốc gia Sự thật, Hà Nội, 2021, tr. 52–71.</li>
+    <li>Đảng Cộng sản Việt Nam, <i>Văn kiện Đảng toàn tập</i>, t.2 và t.51, NXB Chính trị quốc gia (dẫn theo Giáo trình).</li>
+    <li><i>Hồ Chí Minh Toàn tập</i>, t.2, t.3, t.12, NXB Chính trị quốc gia (dẫn theo Giáo trình).</li>
+    <li>Ảnh Nguyễn Ái Quốc tại Marseille, 12-1921 — Agence Meurisse, Thư viện Quốc gia Pháp (Gallica), phạm vi công cộng: <a href="https://commons.wikimedia.org/wiki/File:Nguyen_A%C3%AFn_Nu%C3%A4%27C_(Ho-Chi-Minh),_d%C3%A9l%C3%A9gu%C3%A9_indochinois,_Congr%C3%A8s_communiste_de_Marseille,_1921,_Meurisse,_BNF_Gallica.jpg" target="_blank">Wikimedia Commons</a>.</li>
+    <li>Ảnh Nguyễn Ái Quốc tại Đại hội Tours, 12-1920 — ảnh tư liệu TTXVN, nguồn hochiminh.vn: <a href="https://commons.wikimedia.org/wiki/File:Comrade_Nguyen_Ai_Quoc_at_the_national_congress_of_the_Socialist_Party_of_France_in_the_city_of_Tous,_France_in_December_1920.jpg" target="_blank">Wikimedia Commons</a>.</li>
+    <li>Ảnh khu Cửu Long (Kowloon) thập niên 1930, phạm vi công cộng: <a href="https://commons.wikimedia.org/wiki/File:Kowloon_City_in_1930s.jpg" target="_blank">Wikimedia Commons</a>.</li>
+    <li>Trích trang 64: chụp trực tiếp từ bản giáo trình 2021 nêu ở mục 01.</li>
+  </ol>
+  <p style="font-size:21px;color:var(--muted);margin-top:16px">Không sử dụng hình ảnh tạo bằng AI. Không sử dụng bản đồ lãnh thổ.</p>
+  <div class="srcline">VNR202 · Slot 4 · Nhóm 1</div>
+  <aside class="notes">Slide nguồn, để cuối cùng.</aside>
+</section>
+
+</div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<nav class="dock" id="dock" aria-label="Điều khiển trình chiếu">
+  <span class="count" id="count">1 / 19</span>
+  <div class="sep"></div>
+  <button id="bPrev" title="Slide trước (←)" aria-label="Slide trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="bNext" title="Slide sau (→ / click)" aria-label="Slide sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="bOver" title="Tổng quan slide (O)" aria-label="Tổng quan slide"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
+  <button id="bSpeaker" title="Chế độ người nói (S)" aria-label="Chế độ người nói"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M12 16v4M8 20h8"/></svg></button>
+  <div class="sep"></div>
+  <button id="bNotes" title="Ghi chú (N)">Ghi chú</button>
+  <button id="bPdf" title="Tải PDF (in → Lưu dưới dạng PDF)"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</button>
+  <div class="sep"></div>
+  <button id="bFs" title="Phóng to toàn màn hình (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Toàn màn hình</button>
+  <button id="bPlay" class="play" title="Trình chiếu (P)"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M7 4l13 8-13 8z"/></svg>Trình chiếu</button>
+</nav>
+
+<div class="notes-panel" id="notesPanel"><h4>Ghi chú người nói</h4><div id="notesText"></div></div>
+
+<div class="overview" id="overview"><h4>Tổng quan slide · bấm để chuyển · Esc để đóng</h4><div class="ov-grid" id="ovGrid"></div></div>
+
+<div class="pv" id="pv">
+  <div class="cur"><div class="lab">Slide hiện tại</div><div class="box" id="pvCur"></div></div>
+  <div class="side">
+    <div class="nxt"><div class="lab">Slide tiếp theo</div><div class="box" id="pvNext"></div></div>
+    <div class="lab" style="margin:0">Ghi chú</div>
+    <div class="pnotes" id="pvNotes"></div>
+  </div>
+  <div class="bar">
+    <button id="pvPrev">◀ Trước</button><button id="pvNextBtn">Sau ▶</button>
+    <span class="pcount" id="pvCount"></span>
+    <button id="pvReset">Đặt lại giờ</button>
+    <span class="timer" id="pvTimer">00:00</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('#stage > .slide')];
+  const N = slides.length;
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), viewport = $('viewport');
+  const pad = n => String(n).padStart(2, '0');
+  const isPresenter = new URLSearchParams(location.search).has('presenter');
+  let i = 0, partner = null;
+
+  // Header chạy trang: "VNR202 — <mục>"  ·  "Nhóm 1 · 05"
+  slides.forEach((s, k) => {
+    const h = document.createElement('div');
+    h.className = 'runhead';
+    h.innerHTML = `<span>VNR202</span><span class="rule"></span><span class="sec">${s.dataset.sec || ''}</span><span class="no">Nhóm 1 · ${pad(k + 1)}</span>`;
+    s.prepend(h);
+  });
+
+  const idxFromHash = () => {
+    const slug = location.hash.replace(/^#\/?/, '');
+    const k = slides.findIndex(s => s.dataset.slug === slug);
+    return k < 0 ? 0 : k;
+  };
+
+  function fitStage(st, box) {
+    const s = Math.min(box.clientWidth / 1920, box.clientHeight / 1080);
+    st.style.transform = `scale(${s})`;
+  }
+  const fit = () => fitStage(stage, viewport);
+
+  function show(n, { push = true, from = null } = {}) {
+    n = Math.max(0, Math.min(n, N - 1));
+    const changed = n !== i;
+    i = n;
+    slides.forEach((s, k) => { s.classList.toggle('active', k === i); s.classList.toggle('anim', k === i && changed); });
+    $('count').textContent = `${i + 1} / ${N}`;
+    $('progress').style.width = `${(i + 1) / N * 100}%`;
+    $('notesText').textContent = slides[i].querySelector('.notes')?.textContent.trim() || '—';
+    document.querySelectorAll('.ov-item').forEach((el, k) => el.classList.toggle('cur', k === i));
+    const h = '#/' + slides[i].dataset.slug;
+    if (push && location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) {} }
+    if (isPresenter) renderPresenter();
+    if (from !== 'partner') sync();
+  }
+  const next = () => show(i + 1), prev = () => show(i - 1);
+
+  // ===== Đồng bộ giữa cửa sổ chính và cửa sổ người nói (postMessage, chạy được cả với file://) =====
+  function sync() { try { partner && !partner.closed && partner.postMessage({ deck: 'vnr202', i }, '*'); } catch (e) {} }
+  window.addEventListener('message', e => {
+    if (e.data?.deck !== 'vnr202') return;
+    partner = e.source;
+    if (typeof e.data.i === 'number' && e.data.i !== i) show(e.data.i, { from: 'partner' });
+  });
+
+  // ===== Toàn màn hình & trình chiếu =====
+  const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  function present() {
+    document.body.classList.add('presenting');
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    requestAnimationFrame(fit);
+  }
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) document.body.classList.remove('presenting');
+    $('bFs').classList.toggle('on', !!document.fullscreenElement);
+    requestAnimationFrame(fit);
+  });
+
+  // ===== Ghi chú =====
+  const toggleNotes = () => { $('notesPanel').classList.toggle('on'); $('bNotes').classList.toggle('on'); };
+
+  // ===== Tổng quan =====
+  function buildOverview() {
+    const g = $('ovGrid');
+    slides.forEach((s, k) => {
+      const it = document.createElement('div');
+      it.className = 'ov-item';
+      const th = document.createElement('div'); th.className = 'ov-thumb';
+      const st = document.createElement('div'); st.className = 'stage';
+      const c = s.cloneNode(true); c.classList.remove('active', 'anim'); st.appendChild(c); th.appendChild(st);
+      it.appendChild(th);
+      const lab = document.createElement('span');
+      lab.textContent = `${pad(k + 1)} · ${s.querySelector('h1,h2')?.textContent.trim() || s.dataset.sec}`;
+      it.appendChild(lab);
+      it.onclick = () => { show(k); toggleOverview(false); };
+      g.appendChild(it);
+    });
+  }
+  function toggleOverview(force) {
+    const ov = $('overview');
+    const on = force ?? !ov.classList.contains('on');
+    ov.classList.toggle('on', on); $('bOver').classList.toggle('on', on);
+    if (on) document.querySelectorAll('.ov-thumb').forEach(t => {
+      t.firstChild.style.transform = `scale(${t.clientWidth / 1920})`;
+    });
+  }
+
+  // ===== Chế độ người nói =====
+  function openSpeaker() {
+    const url = location.href.split('#')[0].split('?')[0] + '?presenter' + '#/' + slides[i].dataset.slug;
+    partner = window.open(url, 'vnr202-presenter', 'width=1280,height=800');
+  }
+  let t0 = Date.now();
+  function mountClone(box, k) {
+    box.innerHTML = '';
+    if (k >= N) { box.innerHTML = '<div style="color:#888;padding:20px;font-size:18px">Hết bài</div>'; return; }
+    const st = document.createElement('div'); st.className = 'stage';
+    const c = slides[k].cloneNode(true); c.classList.remove('anim'); c.classList.add('active');
+    st.appendChild(c); box.appendChild(st);
+    const s = Math.min(box.clientWidth / 1920, box.clientHeight / 1080);
+    st.style.transform = `scale(${s})`;
+    st.style.left = (box.clientWidth - 1920 * s) / 2 + 'px';
+    st.style.top = (box.clientHeight - 1080 * s) / 2 + 'px';
+  }
+  function renderPresenter() {
+    mountClone($('pvCur'), i); mountClone($('pvNext'), i + 1);
+    $('pvNotes').textContent = slides[i].querySelector('.notes')?.textContent.trim() || '—';
+    $('pvCount').textContent = `Slide ${i + 1} / ${N}`;
+  }
+  if (isPresenter) {
+    document.body.classList.add('presenter');
+    document.title = 'Người nói — ' + document.title;
+    $('pvPrev').onclick = prev; $('pvNextBtn').onclick = next;
+    $('pvReset').onclick = () => { t0 = Date.now(); };
+    setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('pvTimer').textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; }, 500);
+    if (window.opener) { partner = window.opener; partner.postMessage({ deck: 'vnr202', hello: true }, '*'); }
+    window.addEventListener('resize', renderPresenter);
+  }
+
+  // ===== Sự kiện =====
+  $('bPrev').onclick = prev; $('bNext').onclick = next;
+  $('bOver').onclick = () => toggleOverview(); $('bSpeaker').onclick = openSpeaker;
+  $('bNotes').onclick = toggleNotes; $('bPdf').onclick = () => window.print();
+  $('bFs').onclick = toggleFs; $('bPlay').onclick = present;
+
+  viewport.addEventListener('click', e => { if (!e.target.closest('a')) next(); });
+  viewport.addEventListener('contextmenu', e => { e.preventDefault(); prev(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(N - 1);
+    else if (k === 'f' || k === 'F') toggleFs();
+    else if (k === 'p' || k === 'P') present();
+    else if (k === 'n' || k === 'N') toggleNotes();
+    else if (k === 'o' || k === 'O') toggleOverview();
+    else if (k === 's' || k === 'S') openSpeaker();
+    else if (k === 'Escape') { toggleOverview(false); document.body.classList.remove('presenting'); }
+  });
+
+  let mt;
+  document.addEventListener('mousemove', () => {
+    document.body.classList.add('mouse'); clearTimeout(mt);
+    mt = setTimeout(() => document.body.classList.remove('mouse'), 1800);
+  });
+  window.addEventListener('hashchange', () => show(idxFromHash(), { push: false }));
+  window.addEventListener('resize', () => { fit(); if ($('overview').classList.contains('on')) toggleOverview(true); });
+
+  buildOverview();
+  fit();
+  i = -1; show(idxFromHash());
+})();
+</script>
+</body>
+</html>
