@@ -90,7 +90,7 @@ figcaption a{color:inherit}
 .agenda li:last-child{border-bottom:1px solid rgba(246,242,233,.25)}
 .agenda li::before{content:counter(a,decimal-leading-zero);grid-row:span 2;font:700 30px var(--serif);color:var(--gold)}
 .agenda b{color:var(--ivory);font-weight:600}
-.agenda span{grid-column:2;font-size:21px;color:#e3c9b8;margin-top:4px}
+.agenda span{grid-column:2;font-size:24px;color:#e3c9b8;margin-top:4px}
 .agenda.qa{top:250px;width:720px}
 .agenda.qa li{font-size:26px}
 
@@ -117,15 +117,16 @@ figcaption a{color:inherit}
 .refs a{color:var(--burgundy)}
 
 /* ===== Thành phần bố cục mới ===== */
-.road{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px}
+.road{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px}
+.road .kicker-num{font-size:26px}
 .road .stop{padding:34px 40px 10px 0;border-top:6px solid var(--burgundy);margin-right:40px}
 .road .stop:nth-child(2){border-top-color:var(--gold)} .road .stop:nth-child(3){border-top-color:var(--deep)}
-.road h3{font:700 34px/1.25 var(--serif);color:var(--burgundy);margin-bottom:12px}
-.road p{font-size:26px;color:#4a4239}
+.road h3{font:700 40px/1.25 var(--serif);color:var(--burgundy);margin-bottom:12px}
+.road p{font-size:30px;line-height:1.45;color:#4a4239}
 .mv{display:grid;grid-template-columns:1fr 1fr 560px;gap:44px;margin-top:-6px}
 .mv-head{font:700 20px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);padding-bottom:12px;border-bottom:2px solid var(--burgundy);margin-bottom:18px}
 .mv-item{margin-bottom:22px}
-.mv-item .yr{display:inline-block;font:700 18px var(--sans);background:var(--stone);color:var(--deep);padding:3px 10px;margin-bottom:6px}
+.mv-item .yr{display:inline-block;font:700 24px var(--sans);background:var(--stone);color:var(--deep);padding:3px 10px;margin-bottom:6px}
 .mv-item b{display:block;font:700 28px var(--serif);color:var(--ink);margin-bottom:4px}
 .mv-item p{font-size:23px;line-height:1.4;color:#4a4239}
 .mv-why{background:var(--deep);color:var(--ivory);padding:34px 38px;align-self:start}
@@ -269,25 +270,25 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
 
 <!-- 01 · BÌA -->
 <section class="slide cover" data-slug="bia" data-sec="Nhóm 1">
-  <div class="photo"><img src="assets/chanh-cuong-van-tat.jpg" alt="Bản viết tay Chánh cương vắn tắt và Sách lược vắn tắt của Đảng, tháng 2-1930"></div>
+  <div class="photo"><img src="assets/chanh-cuong-van-tat.jpg" alt="Bản viết tay Chánh cương vắn tắt và Sách lược vắn tắt của Đảng, tháng 2/1930"></div>
   <div class="body">
     <div class="eyebrow">Lịch sử Đảng Cộng sản Việt Nam · Slot 4</div>
     <h1>Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam</h1>
     <p class="sub">Cương lĩnh có những nội dung gì, và vì sao nó là một bước ngoặt quan trọng trong lịch sử Đảng và cách mạng Việt Nam?</p>
     <div class="meta"><span>Nhóm 1</span><span>Giáo trình LSĐCSVN 2021 · tr. 44–78</span></div>
   </div>
-  <div class="credit">Chánh cương vắn tắt và Sách lược vắn tắt của Đảng, 2-1930 · Ảnh tư liệu: Báo Quân đội nhân dân, đăng lại trên Báo Nhân Dân</div>
+  <div class="credit">Chánh cương vắn tắt và Sách lược vắn tắt của Đảng, 2/1930 · Ảnh tư liệu: Báo Quân đội nhân dân, đăng lại trên Báo Nhân Dân</div>
   <aside class="notes">Chào thầy cô và các bạn. Nhóm 1 trình bày câu hỏi Slot 4. Hình nền là bản viết tay Chánh cương vắn tắt và Sách lược vắn tắt, hai văn kiện tạo thành Cương lĩnh chính trị đầu tiên. Tài liệu chính: Giáo trình Lịch sử Đảng Cộng sản Việt Nam, NXB Chính trị quốc gia Sự thật, 2021.</aside>
 </section>
 
 <!-- 02 · CÂU HỎI -->
 <section class="slide" data-slug="cau-hoi" data-sec="Vấn đề thảo luận">
-  <div class="eyebrow">Câu hỏi Slot 4</div>
-  <div class="quote" style="font-size:48px;max-width:1640px">Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam có những nội dung gì? Tại sao nó lại được xem là một bước ngoặt quan trọng trong lịch sử của Đảng và cách mạng Việt Nam?</div>
+  <div class="eyebrow">Câu hỏi thảo luận</div>
+  <div class="quote" style="font-size:42px;max-width:1640px">Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam có những nội dung gì? Tại sao nó lại được xem là một bước ngoặt quan trọng trong lịch sử của Đảng và cách mạng Việt Nam?</div>
   <div class="road">
     <div class="stop"><span class="kicker-num">01 · Bối cảnh</span><h3>Vì sao phải thống nhất đầu năm 1930?</h3><p>Khủng hoảng đường lối cứu nước, sự chuẩn bị của Nguyễn Ái Quốc, ba tổ chức cộng sản.</p></div>
     <div class="stop"><span class="kicker-num">02 · Nội dung</span><h3>Sáu nội dung cơ bản</h3><p>Phương hướng, nhiệm vụ, lực lượng, lãnh đạo, phương pháp, đoàn kết quốc tế.</p></div>
-    <div class="stop"><span class="kicker-num">03 · Ý nghĩa</span><h3>Vì sao là bước ngoặt?</h3><p>Năm lý do, kèm phần mở rộng so sánh với Luận cương 10-1930.</p></div>
+    <div class="stop"><span class="kicker-num">03 · Ý nghĩa</span><h3>Vì sao là bước ngoặt?</h3><p>Năm lý do, kèm phần mở rộng so sánh với Luận cương 10/1930.</p></div>
   </div>
   <div class="srcline">Giáo trình Lịch sử Đảng Cộng sản Việt Nam, NXB Chính trị quốc gia Sự thật, 2021</div>
   <aside class="notes">Câu hỏi có hai vế: nội dung và ý nghĩa. Nhóm đi qua ba phần. Có 20 phút thuyết trình, thời gian còn lại dành cho hỏi đáp, nhận xét và giảng bài.</aside>
@@ -302,7 +303,7 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
     <li><b>Khủng hoảng đường lối cứu nước</b><span>Các phong trào trước năm 1930</span></li>
     <li><b>Sự chuẩn bị của Nguyễn Ái Quốc</b><span>Tư tưởng · chính trị · tổ chức</span></li>
     <li><b>Ba tổ chức cộng sản</b><span>Nửa cuối năm 1929</span></li>
-    <li><b>Hội nghị thành lập Đảng</b><span>6-1 → 7-2-1930, Cửu Long</span></li>
+    <li><b>Hội nghị thành lập Đảng</b><span>6/1 → 7/2/1930 tại Cửu Long</span></li>
   </ol>
   <div class="srcline">Giáo trình (2021), tr. 44–64</div>
   <aside class="notes">Mở phần 1 bằng câu hỏi: vì sao phải thống nhất vào đầu năm 1930? Trả lời qua bốn bước trên.</aside>
@@ -316,13 +317,13 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
     <div class="mv-col">
       <div class="mv-head">Ngọn cờ phong kiến</div>
       <div class="mv-item"><span class="yr">1885–1896</span><b>Phong trào Cần Vương</b><p>Vua Hàm Nghi, Tôn Thất Thuyết khởi xướng; khởi nghĩa Ba Đình, Bãi Sậy, Hương Khê.</p></div>
-      <div class="mv-item"><span class="yr">~30 năm</span><b>Phong trào nông dân Yên Thế</b><p>Hoàng Hoa Thám lãnh đạo; vẫn mang nặng “cốt cách phong kiến”.</p></div>
+      <div class="mv-item"><span class="yr">Gần 30 năm</span><b>Phong trào nông dân Yên Thế</b><p>Hoàng Hoa Thám lãnh đạo; vẫn mang nặng “cốt cách phong kiến”.</p></div>
     </div>
     <div class="mv-col">
       <div class="mv-head">Ngọn cờ dân chủ tư sản</div>
-      <div class="mv-item"><span class="yr">→ 1908</span><b>Đông Du · Phan Bội Châu</b><p>Xu hướng bạo động; năm 1908 Nhật trục xuất lưu học sinh Việt Nam.</p></div>
-      <div class="mv-item"><span class="yr">→ 1908</span><b>Duy Tân · Phan Châu Trinh</b><p>Xu hướng cải cách, trông vào “lòng độ lượng” của Pháp; bị đàn áp năm 1908.</p></div>
-      <div class="mv-item"><span class="yr">12-1927 → 2-1930</span><b>Việt Nam Quốc dân Đảng</b><p>Khởi nghĩa Yên Bái (2-1930) nhanh chóng thất bại.</p></div>
+      <div class="mv-item"><span class="yr">1905–1908</span><b>Đông Du · Phan Bội Châu</b><p>Xu hướng bạo động; năm 1908 Nhật trục xuất lưu học sinh Việt Nam.</p></div>
+      <div class="mv-item"><span class="yr">1906–1908</span><b>Duy Tân · Phan Châu Trinh</b><p>Xu hướng cải cách, trông vào “lòng độ lượng” của Pháp; bị đàn áp năm 1908.</p></div>
+      <div class="mv-item"><span class="yr">12/1927 – 2/1930</span><b>Việt Nam Quốc dân Đảng</b><p>Khởi nghĩa Yên Bái (2/1930) nhanh chóng thất bại.</p></div>
     </div>
     <div class="mv-why">
       <div class="mv-head" style="color:var(--gold)">Nguyên nhân chung</div>
@@ -347,17 +348,17 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
       <div class="prep">
         <div><span class="tag">Tư tưởng</span><p>Sáng lập báo <i>Le Paria</i> (Người cùng khổ), viết cho <i>Nhân đạo</i>, <i>Đời sống công nhân</i>…; truyền bá chủ nghĩa Mác - Lênin về Việt Nam.</p></div>
         <div><span class="tag">Chính trị</span><p>Cách mạng giải phóng dân tộc là một bộ phận của cách mạng vô sản thế giới; “công nông là gốc cách mệnh”.</p></div>
-        <div><span class="tag">Tổ chức</span><p>Lập Hội Việt Nam Cách mạng Thanh niên (6-1925), báo <i>Thanh niên</i>; các bài giảng in thành <i>Đường cách mệnh</i> (1927).</p></div>
+        <div><span class="tag">Tổ chức</span><p>Lập Hội Việt Nam Cách mạng Thanh niên (6/1925), báo <i>Thanh niên</i>; các bài giảng in thành <i>Đường cách mệnh</i> (1927).</p></div>
       </div>
     </div>
     <figure>
-      <div class="ph" style="height:470px"><img src="assets/nguyen-ai-quoc-tours-1920.jpg" alt="Nguyễn Ái Quốc tại Đại hội Tours, 12-1920" style="object-position:55% 30%"></div>
-      <figcaption>Nguyễn Ái Quốc tại Đại hội Đảng Xã hội Pháp ở Tours, 12-1920 · Ảnh tư liệu TTXVN, nguồn hochiminh.vn</figcaption>
+      <div class="ph" style="height:470px"><img src="assets/nguyen-ai-quoc-tours-1920.jpg" alt="Nguyễn Ái Quốc tại Đại hội Tours, 12/1920" style="object-position:55% 30%"></div>
+      <figcaption>Nguyễn Ái Quốc tại Đại hội Đảng Xã hội Pháp ở Tours, 12/1920 · Ảnh tư liệu TTXVN, nguồn hochiminh.vn</figcaption>
       <p class="pull">“Đảng muốn vững thì phải có chủ nghĩa làm cốt…”<span>Đường cách mệnh (1927) · HCM Toàn tập, t.2, tr. 289</span></p>
     </figure>
   </div>
   <div class="srcline">Giáo trình (2021), tr. 52–58</div>
-  <aside class="notes">Tư tưởng: đưa lý luận Mác - Lênin về nước, vì đảng không có lý luận thì như người không có trí khôn. Chính trị: cách mạng thuộc địa có thể thành công trước cách mạng ở chính quốc; công nhân và nông dân là gốc. Tổ chức: Cộng sản đoàn (2-1925) làm nòng cốt cho Hội Việt Nam Cách mạng Thanh niên (6-1925); báo Thanh niên ra số đầu 21-6-1925; trên 10 lớp huấn luyện ở Quảng Châu.</aside>
+  <aside class="notes">Tư tưởng: đưa lý luận Mác - Lênin về nước, vì đảng không có lý luận thì như người không có trí khôn. Chính trị: cách mạng thuộc địa có thể thành công trước cách mạng ở chính quốc; công nhân và nông dân là gốc. Tổ chức: Cộng sản đoàn (2/1925) làm nòng cốt cho Hội Việt Nam Cách mạng Thanh niên (6/1925); báo Thanh niên ra số đầu 21/6/1925; trên 10 lớp huấn luyện ở Quảng Châu.</aside>
 </section>
 
 <!-- 06 · BA TỔ CHỨC -->
@@ -365,12 +366,12 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
   <div class="eyebrow">Các tổ chức cộng sản ra đời</div>
   <h2>Từ ba tổ chức cộng sản đến một Đảng thống nhất</h2>
   <div class="tl">
-    <div class="it"><div class="d">6-1925</div><p>Hội Việt Nam Cách mạng Thanh niên thành lập tại Quảng Châu.</p></div>
-    <div class="it"><div class="d">3-1929</div><p>Chi bộ cộng sản đầu tiên, số nhà 5D phố Hàm Long, Hà Nội.</p></div>
-    <div class="it"><div class="d">17-6-1929</div><p><b>Đông Dương Cộng sản Đảng</b>, 312 Khâm Thiên, Hà Nội.</p></div>
-    <div class="it"><div class="d">11-1929</div><p><b>An Nam Cộng sản Đảng</b>, Khánh Hội, Sài Gòn.</p></div>
-    <div class="it"><div class="d">9 → 12-1929</div><p><b>Đông Dương Cộng sản Liên đoàn</b>, từ Tân Việt.</p></div>
-    <div class="it key"><div class="d">6-1 → 7-2-1930</div><p><b>Hội nghị thành lập Đảng</b> tại Cửu Long (Hồng Kông).</p></div>
+    <div class="it"><div class="d">6/1925</div><p>Hội Việt Nam Cách mạng Thanh niên thành lập tại Quảng Châu.</p></div>
+    <div class="it"><div class="d">3/1929</div><p>Chi bộ cộng sản đầu tiên, số nhà 5D phố Hàm Long, Hà Nội.</p></div>
+    <div class="it"><div class="d">17/6/1929</div><p><b>Đông Dương Cộng sản Đảng</b>, 312 Khâm Thiên, Hà Nội.</p></div>
+    <div class="it"><div class="d">11/1929</div><p><b>An Nam Cộng sản Đảng</b>, Khánh Hội, Sài Gòn.</p></div>
+    <div class="it"><div class="d">9 → 12/1929</div><p><b>Đông Dương Cộng sản Liên đoàn</b>, từ Tân Việt.</p></div>
+    <div class="it key"><div class="d">6/1 → 7/2/1930</div><p><b>Hội nghị thành lập Đảng</b> tại Cửu Long (Hồng Kông).</p></div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 520px;gap:70px;margin-top:40px;align-items:start">
     <div class="callout"><p>Ba tổ chức đều ủng hộ Quốc tế Cộng sản và đều nhận mình là đảng cách mạng chân chính, nên phong trào bị <b>phân tán về lực lượng, thiếu thống nhất về tổ chức</b>.</p><p class="sm">→ Yêu cầu cấp bách: một chính đảng duy nhất đủ sức lãnh đạo.</p></div>
@@ -392,9 +393,9 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
       <dl class="facts">
         <dt>Chủ trì</dt><dd>Nguyễn Ái Quốc, phái viên Quốc tế Cộng sản</dd>
         <dt>Đại biểu</dt><dd>Trịnh Đình Cửu, Nguyễn Đức Cảnh (ĐDCSĐ); Châu Văn Liêm, Nguyễn Thiệu (ANCSĐ)</dd>
-        <dt>Thời gian</dt><dd>6-1 → 7-2-1930. Đại hội III (9-1960) lấy <b>ngày 3-2</b> làm ngày kỷ niệm</dd>
+        <dt>Thời gian</dt><dd>6/1 → 7/2/1930 tại Cửu Long. Đại hội III (9/1960) lấy <b>ngày 3/2</b> làm ngày kỷ niệm</dd>
         <dt>Thông qua</dt><dd><i>Chánh cương, Sách lược, Chương trình tóm tắt, Điều lệ vắn tắt</i></dd>
-        <dt>24-2-1930</dt><dd>ĐD Cộng sản Liên đoàn gia nhập → hoàn tất thống nhất</dd>
+        <dt>24/2/1930</dt><dd>ĐD Cộng sản Liên đoàn gia nhập → hoàn tất thống nhất</dd>
       </dl>
     </div>
     <figure>
@@ -403,7 +404,7 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
     </figure>
   </div>
   <div class="srcline">Giáo trình (2021), tr. 61–64</div>
-  <aside class="notes">Năm điểm lớn Nguyễn Ái Quốc nêu: bỏ thành kiến cũ; định tên Đảng là Đảng Cộng sản Việt Nam; thảo Chính cương và Điều lệ; định kế hoạch thống nhất trong nước; cử Ban Trung ương lâm thời. Hội nghị có giá trị như một Đại hội Đảng. Chi tiết mở rộng: Hội nghị diễn ra đúng dịp Tết Nguyên đán Canh Ngọ (Tết rơi vào 30-1-1930).</aside>
+  <aside class="notes">Năm điểm lớn Nguyễn Ái Quốc nêu: bỏ thành kiến cũ; định tên Đảng là Đảng Cộng sản Việt Nam; thảo Chính cương và Điều lệ; định kế hoạch thống nhất trong nước; cử Ban Trung ương lâm thời. Hội nghị có giá trị như một Đại hội Đảng. Chi tiết mở rộng: Hội nghị diễn ra đúng dịp Tết Nguyên đán Canh Ngọ (Tết rơi vào 30/1/1930).</aside>
 </section>
 
 <!-- 08 · PHẦN 2 -->
@@ -425,7 +426,6 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
 
 <!-- 09 · VĂN KIỆN -->
 <section class="slide" data-slug="van-kien" data-sec="Nội dung Cương lĩnh">
-  <div class="eyebrow">Theo giáo trình</div>
   <h2>Văn kiện nào là Cương lĩnh chính trị đầu tiên?</h2>
   <div style="display:grid;grid-template-columns:860px 1fr;gap:70px;align-items:start">
     <figure>
@@ -441,7 +441,7 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
     </div>
   </div>
   <div class="srcline">Giáo trình (2021), tr. 62–64</div>
-  <aside class="notes">Hội nghị thông qua bốn văn kiện, nhưng chỉ Chánh cương vắn tắt và Sách lược vắn tắt được xác định là Cương lĩnh chính trị đầu tiên. Không nhầm với Luận cương chính trị tháng 10-1930.</aside>
+  <aside class="notes">Hội nghị thông qua bốn văn kiện, nhưng chỉ Chánh cương vắn tắt và Sách lược vắn tắt được xác định là Cương lĩnh chính trị đầu tiên. Không nhầm với Luận cương chính trị tháng 10/1930.</aside>
 </section>
 
 <!-- 10 · TỔNG QUAN -->
@@ -556,13 +556,13 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
     <div>
       <div class="eyebrow">Đánh giá của Chủ tịch Hồ Chí Minh</div>
       <div class="bigq">“</div>
-      <div class="quote" style="font-size:50px;line-height:1.36;border:0;padding:0">Việc thành lập Đảng là một bước ngoặt vô cùng quan trọng trong lịch sử cách mạng Việt Nam ta. Nó chứng tỏ rằng giai cấp vô sản ta đã trưởng thành và đủ sức lãnh đạo cách mạng.</div>
-      <div class="cite" style="padding-left:0">Hồ Chí Minh Toàn tập, t.12, tr. 406 · dẫn theo Giáo trình (2021), tr. 69</div>
-      <p class="lead rule-top" style="margin-top:44px;font-size:30px">“…sự lựa chọn đã dứt khoát từ năm 1930 với sự ra đời của Đảng ta”.<span class="cite" style="display:block;padding:0;margin-top:8px">Văn kiện Đảng toàn tập, t.51, tr. 13–14 · Giáo trình (2021), tr. 70</span></p>
+      <div class="quote" style="font-size:42px;line-height:1.4;border:0;padding:0">Việc thành lập Đảng là một bước ngoặt vô cùng quan trọng trong lịch sử cách mạng Việt Nam ta. Nó chứng tỏ rằng giai cấp vô sản ta đã trưởng thành và đủ sức lãnh đạo cách mạng.</div>
+      <div class="cite" style="padding-left:0;font-size:24px">Hồ Chí Minh Toàn tập, t.12, tr. 406 · dẫn theo Giáo trình (2021), tr. 69</div>
+      <p class="quote rule-top" style="margin-top:40px;font-size:36px;border-left:0;padding-left:0">“…sự lựa chọn đã dứt khoát từ năm 1930 với sự ra đời của Đảng ta”.<span class="cite" style="display:block;padding:0;margin-top:10px;font:400 24px var(--sans)">Văn kiện Đảng toàn tập, t.51, tr. 13–14 · Giáo trình (2021), tr. 70</span></p>
     </div>
     <figure>
       <div class="ph" style="height:640px"><img src="assets/nguyen-ai-quoc-marseille-1921.jpg" alt="Nguyễn Ái Quốc tại Marseille, 1921" style="object-position:center 15%"></div>
-      <figcaption>Nguyễn Ái Quốc tại Đại hội Đảng Cộng sản Pháp, Marseille, 12-1921 · Ảnh: Agence Meurisse, Thư viện Quốc gia Pháp (Gallica)</figcaption>
+      <figcaption>Nguyễn Ái Quốc tại Đại hội Đảng Cộng sản Pháp, Marseille, 12/1921 · Ảnh: Agence Meurisse, Thư viện Quốc gia Pháp (Gallica)</figcaption>
     </figure>
   </div>
   <div class="srcline">Giáo trình (2021), tr. 69–70</div>
@@ -572,9 +572,9 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
 <!-- 18 · MỞ RỘNG: LUẬN CƯƠNG -->
 <section class="slide" data-slug="luan-cuong" data-sec="Mở rộng">
   <div class="eyebrow">Mở rộng · so sánh</div>
-  <h2>Cương lĩnh 2-1930 và Luận cương 10-1930</h2>
+  <h2>Cương lĩnh 2/1930 và Luận cương 10/1930</h2>
   <table class="vs">
-    <thead><tr><th></th><th>Cương lĩnh chính trị đầu tiên<span>2-1930 · Nguyễn Ái Quốc</span></th><th>Luận cương chính trị<span>10-1930 · Trần Phú</span></th></tr></thead>
+    <thead><tr><th></th><th>Cương lĩnh chính trị đầu tiên<span>2/1930 · Nguyễn Ái Quốc</span></th><th>Luận cương chính trị<span>10/1930 · Trần Phú</span></th></tr></thead>
     <tbody>
       <tr><td>Giống nhau</td><td colspan="2" class="same">Cách mạng tư sản dân quyền rồi tiến lên xã hội chủ nghĩa; công nông là động lực; Đảng lãnh đạo; cách mạng là bộ phận của cách mạng thế giới.</td></tr>
       <tr><td>Mâu thuẫn chủ yếu</td><td>Dân tộc Việt Nam với đế quốc</td><td class="neg">Chưa nêu rõ mâu thuẫn chủ yếu của xã hội thuộc địa</td></tr>
@@ -584,7 +584,7 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
   </table>
   <p class="sm-note">Nguyên nhân hạn chế: nhận thức chưa đầy đủ về thực tiễn cách mạng thuộc địa, chịu ảnh hưởng khuynh hướng “tả” trong Quốc tế Cộng sản.</p>
   <div class="srcline">Giáo trình (2021), tr. 75–78</div>
-  <aside class="notes">Phần mở rộng, có thể bỏ nếu thiếu giờ. Hội nghị Trung ương 14–31/10/1930 tại Hương Cảng đổi tên Đảng thành Đảng Cộng sản Đông Dương, bầu Trần Phú làm Tổng Bí thư, thông qua Luận cương. So sánh cho thấy giá trị của Cương lĩnh 2-1930: đặt độc lập dân tộc lên hàng đầu và đoàn kết rộng rãi.</aside>
+  <aside class="notes">Phần mở rộng, có thể bỏ nếu thiếu giờ. Hội nghị Trung ương 14–31/10/1930 tại Hương Cảng đổi tên Đảng thành Đảng Cộng sản Đông Dương, bầu Trần Phú làm Tổng Bí thư, thông qua Luận cương. So sánh cho thấy giá trị của Cương lĩnh 2/1930: đặt độc lập dân tộc lên hàng đầu và đoàn kết rộng rãi.</aside>
 </section>
 
 <!-- 19 · KẾT LUẬN -->
@@ -625,8 +625,8 @@ body.presenter .pv{display:grid;position:fixed;inset:0;grid-template-columns:1.6
     <li>Đảng Cộng sản Việt Nam, <i>Văn kiện Đảng toàn tập</i>, t.2, t.51; <i>Hồ Chí Minh Toàn tập</i>, t.2, t.12, NXB Chính trị quốc gia (dẫn theo Giáo trình).</li>
     <li>Báo Nhân Dân, “Cương lĩnh chính trị đầu tiên của Đảng: ngọn cờ dẫn lối cho cách mạng Việt Nam”: tranh Hội nghị thành lập Đảng (họa sĩ Phi Hoanh, Bảo tàng Lịch sử quốc gia) và ảnh tư liệu Chánh cương vắn tắt (Báo Quân đội nhân dân). <a href="https://nhandan.vn/special/cuonglinhdautiencuaDang/index.html" target="_blank">nhandan.vn</a></li>
     <li>Đài Tiếng nói Việt Nam (VOV5), ảnh di tích nhà 5D Hàm Long, Kim Liêu. <a href="https://vovworld.vn/discovery-vietnam/vietnams-first-communist-party-cell-established-at-5d-ham-long-street-hanoi-2428291.vov5" target="_blank">vovworld.vn</a></li>
-    <li>Thư viện Quốc gia Pháp (BnF, Gallica), ảnh Nguyễn Ái Quốc tại Marseille, 12-1921, Agence Meurisse. <a href="https://gallica.bnf.fr/ark:/12148/btv1b9054078w" target="_blank">gallica.bnf.fr</a></li>
-    <li>Cổng thông tin hochiminh.vn, ảnh tư liệu TTXVN: Nguyễn Ái Quốc tại Đại hội Tours, 12-1920. <a href="https://english.hochiminh.vn/photo/ho-chi-minh/documentary-photos-about-president-ho-chi-minh-before-1930-1" target="_blank">hochiminh.vn</a></li>
+    <li>Thư viện Quốc gia Pháp (BnF, Gallica), ảnh Nguyễn Ái Quốc tại Marseille, 12/1921, Agence Meurisse. <a href="https://gallica.bnf.fr/ark:/12148/btv1b9054078w" target="_blank">gallica.bnf.fr</a></li>
+    <li>Cổng thông tin hochiminh.vn, ảnh tư liệu TTXVN: Nguyễn Ái Quốc tại Đại hội Tours, 12/1920. <a href="https://english.hochiminh.vn/photo/ho-chi-minh/documentary-photos-about-president-ho-chi-minh-before-1930-1" target="_blank">hochiminh.vn</a></li>
     <li>Trích trang 64: chụp trực tiếp từ bản giáo trình 2021 nêu ở mục 01.</li>
   </ol>
   <p style="font-size:21px;color:var(--muted);margin-top:10px">Không sử dụng hình ảnh tạo bằng AI. Không sử dụng bản đồ lãnh thổ.</p>
